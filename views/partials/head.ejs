@@ -4,22 +4,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/output.css">
+<link rel="stylesheet" href="/css/style.css">
     <title>
         <%= locals.pageTitle || "Entrecapas" %>
     </title>
 </head>
 
-<body>
-    <header>
-        <nav>
-            <a href="/">Inicio</a>
+<body class="fa-bg">
+    <header class="sticky top-0 z-30 px-3 pt-3">
+        <nav class="fa-window max-w-6xl mx-auto">
+            <div class="fa-titlebar flex-wrap gap-3 px-4 py-2.5">
+                <div class="flex items-center gap-3">
+
+            <a href="/" class="fa-btn text-sm">Inicio</a>
+                </div>
+            <div class="flex items-center flex-wrap gap-2">  
             <% if (locals.usuario){%>
-                <a href="/user/perfil">Mi perfil</a>
-                <a href="/user/logout">Salir</a>
+                <a href="/user/perfil" class="fa-btn-fresh text-sm">Mi perfil</a>
+                <a href="/user/logout" class="fa-btn text-sm">Salir</a>
 
                 <% } else { %>
-                    <a href="/user/login">Ingresar</a>
-                    <a href="/user/signup">Registrarse</a>
+                    <a href="/user/login" class="fa-btn text-sm">Ingresar</a>
+                    <a href="/user/signup" class="fa-btn-fresh text-sm">Registrarse</a>
                     <% } %>
-        </nav>
+       </div>   
+    </nav>
     </header>

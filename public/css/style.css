@@ -1,0 +1,538 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+
+:root {
+  --fa-sky-light: #e6f8ff;
+  --fa-sky-blue: #52c8ff;
+  --fa-aqua: #1cc5b7;
+  --fa-lime: #8ce94b;
+  --fa-deep: #064668;
+  --fa-text: #072c42;
+  --fa-text-soft: #1d5773;
+  --fa-glass: rgba(255, 255, 255, 0.52);
+  --fa-glass-strong: rgba(255, 255, 255, 0.76);
+  --fa-border-light: rgba(255, 255, 255, 0.96);
+  --fa-border-bevel: rgba(6, 95, 133, 0.35);
+}
+
+@layer base {
+  body.fa-bg {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--fa-text);
+    font-family: "Outfit", "Segoe UI", sans-serif;
+    background-color: #9be7ff;
+    background-image:
+      /* Destellos solares y auroras acuáticas */
+      radial-gradient(ellipse at 15% 8%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 34%),
+      radial-gradient(circle at 88% 14%, rgba(163, 247, 94, 0.58) 0%, rgba(163, 247, 94, 0) 36%),
+      radial-gradient(circle at 12% 85%, rgba(140, 233, 75, 0.45) 0%, rgba(140, 233, 75, 0) 40%),
+      radial-gradient(circle at 82% 82%, rgba(0, 198, 255, 0.52) 0%, rgba(0, 198, 255, 0) 44%),
+      /* Onda curva brillante cruzando el fondo */
+      radial-gradient(120% 65% at 50% 100%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(165deg, #dff7ff 0%, #6cd4ff 45%, #24c6dc 78%, #7be495 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  /* Burbujas decorativas flotando en el fondo */
+  body.fa-bg::before,
+  body.fa-bg::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+      circle at 30% 28%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.35) 28%,
+      rgba(103, 210, 255, 0.14) 64%,
+      rgba(255, 255, 255, 0.72) 100%
+    );
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      inset 0 -10px 20px rgba(0, 145, 215, 0.2),
+      inset 0 8px 16px rgba(255, 255, 255, 0.9),
+      0 12px 30px rgba(6, 95, 133, 0.14);
+  }
+
+  body.fa-bg::before {
+    width: 260px;
+    height: 260px;
+    top: 6%;
+    left: -50px;
+  }
+
+  body.fa-bg::after {
+    width: 320px;
+    height: 320px;
+    bottom: -60px;
+    right: -70px;
+  }
+}
+
+@layer components {
+  /* Ventana principal estilo Windows Vista / 7 Aero Glass */
+  .fa-window {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(235, 249, 255, 0.48) 45%,
+      rgba(255, 255, 255, 0.62) 100%
+    );
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 2px solid var(--fa-border-light);
+    box-shadow:
+      0 20px 45px rgba(4, 72, 108, 0.25),
+      0 0 0 1px rgba(14, 116, 144, 0.28),
+      inset 0 2px 3px rgba(255, 255, 255, 0.98),
+      inset 0 -3px 10px rgba(36, 198, 220, 0.18);
+  }
+
+  /* Reflejo curvo superior tipo domo de vidrio */
+  .fa-window::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -15%;
+    width: 130%;
+    height: 220px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.04) 100%);
+    border-bottom-left-radius: 50% 45px;
+    border-bottom-right-radius: 50% 45px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Barra superior con corte glossy al 50% */
+  .fa-titlebar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(
+      180deg,
+      #d8f6ff 0%,
+      #59ccff 48%,
+      #0284c7 51%,
+      #0369a1 88%,
+      #38bdf8 100%
+    );
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      0 4px 12px rgba(2, 105, 161, 0.28);
+    text-shadow: 0 1px 3px rgba(3, 42, 68, 0.75);
+  }
+
+  .fa-titlebar-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .fa-titlebar-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      inset 0 2px 2px rgba(255, 255, 255, 0.95),
+      0 2px 4px rgba(3, 42, 68, 0.4);
+  }
+
+  .fa-titlebar-dot--cyan {
+    background: radial-gradient(circle at 35% 30%, #ffffff, #38bdf8 60%, #0284c7);
+  }
+
+  .fa-titlebar-dot--lime {
+    background: radial-gradient(circle at 35% 30%, #ffffff, #4ade80 60%, #16a34a);
+  }
+
+  .fa-titlebar-dot--aqua {
+    background: radial-gradient(circle at 35% 30%, #ffffff, #2dd4bf 60%, #0d9488);
+  }
+
+  /* Sub-tarjetas cristalinas con brillo propio (fa-card) */
+  .fa-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 22px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(240, 251, 255, 0.64) 55%,
+      rgba(255, 255, 255, 0.78) 100%
+    );
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 10px 25px rgba(6, 95, 133, 0.14),
+      0 0 0 1px rgba(56, 189, 248, 0.25),
+      inset 0 2px 2px rgba(255, 255, 255, 0.98);
+  }
+
+  /* Reflejo superior dentro de cada tarjeta */
+  .fa-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  /* Botones píldora gel / Aqua con reflejo especular real */
+  .fa-btn,
+  .fa-btn-fresh {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.98);
+    padding: 9px 20px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  /* Brillo blanco curvo en la mitad superior de los botones */
+  .fa-btn::before,
+  .fa-btn-fresh::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 6%;
+    width: 88%;
+    height: 46%;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.15) 100%);
+    pointer-events: none;
+  }
+
+  .fa-btn {
+    color: #063554;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    background: linear-gradient(
+      180deg,
+      #e0f7ff 0%,
+      #7dd3fc 48%,
+      #0ea5e9 51%,
+      #38bdf8 85%,
+      #bae6fd 100%
+    );
+    box-shadow:
+      0 6px 15px rgba(2, 132, 199, 0.3),
+      0 0 0 1px rgba(2, 132, 199, 0.35),
+      inset 0 1px 2px #ffffff;
+  }
+
+  .fa-btn-fresh {
+    color: #053318;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    background: linear-gradient(
+      180deg,
+      #f7fee7 0%,
+      #bef264 48%,
+      #22c55e 51%,
+      #4ade80 85%,
+      #dcfce7 100%
+    );
+    box-shadow:
+      0 6px 16px rgba(22, 163, 74, 0.32),
+      0 0 0 1px rgba(22, 163, 74, 0.35),
+      inset 0 1px 2px #ffffff;
+  }
+
+  .fa-btn:hover,
+  .fa-btn-fresh:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06) saturate(1.1);
+  }
+
+  .fa-btn:active,
+  .fa-btn-fresh:active {
+    transform: translateY(0);
+    filter: brightness(0.96);
+  }
+
+  /* Campos de entrada estilo cápsula hundida */
+  .fa-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fa-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #0369a1;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .fa-input {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    color: var(--fa-text);
+    background: linear-gradient(180deg, rgba(235, 248, 255, 0.85), rgba(255, 255, 255, 0.92));
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      inset 0 2px 6px rgba(6, 95, 133, 0.16),
+      0 0 0 1px rgba(56, 189, 248, 0.35),
+      0 2px 6px rgba(255, 255, 255, 0.8);
+    transition: all 0.18s ease;
+  }
+
+  .fa-input:focus {
+    outline: none;
+    background: #ffffff;
+    box-shadow:
+      inset 0 2px 4px rgba(2, 132, 199, 0.12),
+      0 0 0 3px rgba(56, 189, 248, 0.45),
+      0 0 16px rgba(36, 198, 220, 0.35);
+  }
+
+  .fa-input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 16px;
+    border-radius: 9999px;
+    border: 1.5px solid #ffffff;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #063554;
+    cursor: pointer;
+    background: linear-gradient(180deg, #ffffff 0%, #bae6fd 48%, #38bdf8 52%, #7dd3fc 100%);
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25), inset 0 1px 1px #ffffff;
+  }
+
+  /* Clases compartidas (Login + Perfil) */
+  .login-main {
+    min-height: calc(100vh - 44px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .login-window {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .login-body {
+    position: relative;
+    z-index: 1;
+    padding: 26px 24px 28px;
+  }
+
+  .login-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  /* Orbe 3D brillante con reflejo de agua */
+  .login-orb {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 12px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.7rem;
+    text-shadow: 0 2px 6px rgba(3, 105, 161, 0.65);
+    background:
+      radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.15) 36%, transparent 55%),
+      radial-gradient(circle at 70% 80%, #8ce94b 0%, transparent 50%),
+      linear-gradient(160deg, #7dd3fc 0%, #0284c7 65%, #1cc5b7 100%);
+    border: 2px solid rgba(255, 255, 255, 0.98);
+    box-shadow:
+      0 10px 24px rgba(2, 132, 199, 0.35),
+      inset 0 -6px 12px rgba(3, 105, 161, 0.4),
+      inset 0 3px 4px rgba(255, 255, 255, 0.95);
+  }
+
+  .login-eyebrow {
+    font-size: 0.74rem;
+    letter-spacing: 2.2px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #0284c7;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .login-title {
+    font-size: clamp(1.75rem, 4vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    margin: 4px 0 6px;
+    background: linear-gradient(180deg, #0369a1 0%, #0284c7 55%, #0d9488 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95));
+  }
+
+  .login-subtitle {
+    font-size: 0.94rem;
+    color: var(--fa-text-soft);
+  }
+
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .login-submit {
+    width: 100%;
+    padding: 12px 22px;
+    font-size: 1rem;
+    margin-top: 4px;
+  }
+
+  .login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 6px 0;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #0369a1;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .login-divider::before,
+  .login-divider::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(56, 189, 248, 0.5), transparent);
+  }
+
+  .login-footer {
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1.5px solid rgba(255, 255, 255, 0.75);
+    text-align: center;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--fa-text-soft);
+  }
+
+  /* Estructuras puntuales del Perfil */
+  .fa-window--wide {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .fa-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #053318;
+    background: linear-gradient(180deg, #f7fee7 0%, #bef264 48%, #4ade80 52%, #86efac 100%);
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(34, 197, 94, 0.25), inset 0 1px 1px #ffffff;
+  }
+
+  .fa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+  }
+
+  .fa-grid-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 8px 18px rgba(6, 95, 133, 0.2),
+      0 0 0 1px rgba(56, 189, 248, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .fa-grid-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 45%);
+    pointer-events: none;
+  }
+
+  .fa-grid-item:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      0 14px 26px rgba(2, 132, 199, 0.32),
+      0 0 0 2px #ffffff;
+  }
+
+  .fa-grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .fa-canvas-frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 320px;
+    padding: 14px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(224, 247, 255, 0.65), rgba(255, 255, 255, 0.8));
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      inset 0 3px 12px rgba(6, 95, 133, 0.16),
+      0 4px 12px rgba(255, 255, 255, 0.7);
+    overflow: auto;
+  }
+
+  .fa-canvas-frame canvas {
+    max-width: 100%;
+    height: auto !important;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(4, 72, 108, 0.18);
+  }
+}

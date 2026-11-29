@@ -1,28 +1,121 @@
 <%- include('partials/head') %>
-    <main>
-        <section>
-            <h1>Entrecapas</h1>
-            <p>Sumá tus imágenes a una obra colectiva que nunca queda quieta: cada aporte se mezcla con el de los demás, capa sobre capa.</p>
-            <% if (locals.usuario) { %>
-                <a href="/user/perfil">Ir a mi perfil</a>
-            <% } else { %>
-                <a href="/user/signup">Sumate</a>
-                <a href="/user/login">Ya tengo cuenta</a>
-            <% } %>
-        </section>
 
-        <section>
-            <script type="application/json" id="datos-obra">
-                <%- JSON.stringify(urlsObra) %>
-            </script>
-            <script>
-                window.URLS_IMAGENES = JSON.parse(document.getElementById('datos-obra').textContent);
-            </script>
+<main class="mx-auto px-4 py-8 space-y-6">
 
-            <div id="obra-comunitaria"></div>
+    <!-- HERO -->
+    <section class="fa-window">
+        <div class="fa-titlebar">
+            <span>Entrecapas — Bienvenida</span>
 
-            <script src="/p5/p5.min.js"></script>
-            <script src="/p5/colectivo.js"></script>
-        </section>
-    </main>
-    <%- include('partials/foot') %>
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-3 h-3 rounded-full bg-white/80 border border-sky-900/40"></span>
+                <span class="w-3 h-3 rounded-full bg-lime-300 border border-sky-900/40"></span>
+            </div>
+        </div>
+
+        <div class="relative z-10 p-6 sm:p-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-sky-950">
+                Entrecapas
+            </h1>
+
+            <p class="mt-3 text-sky-900/90 text-lg leading-relaxed max-w-3xl">
+                Sumá tus imágenes a una obra colectiva que nunca queda quieta:
+                cada aporte se mezcla con el de los demás, capa sobre capa.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+                <% if (locals.usuario) { %>
+                    <a href="/user/perfil" class="fa-btn-fresh">
+                        Ir a mi perfil
+                    </a>
+                <% } else { %>
+                    <a href="/user/signup" class="fa-btn-fresh">
+                        Sumate
+                    </a>
+
+                    <a href="/user/login" class="fa-btn">
+                        Ya tengo cuenta
+                    </a>
+                <% } %>
+            </div>
+        </div>
+    </section>
+
+  <section class="fa-window">
+    <div class="fa-titlebar">
+        <span>Obra colectiva</span>
+    </div>
+
+    <div class="relative z-10 p-6">
+
+        <script type="application/json" id="datos-obra">
+            <%- JSON.stringify(urlsObra) %>
+        </script>
+
+        <script>
+            window.URLS_IMAGENES = JSON.parse(
+                document.getElementById('datos-obra').textContent
+            );
+        </script>
+
+        <div class="mx-auto max-w-4xl">
+
+            <div class="grid grid-cols-1 md:grid-cols-[520px_280px] gap-6 justify-center items-start">
+
+                <!-- CANVAS -->
+                <div
+                    id="obra-comunitaria"
+                    class="rounded-xl border-2 border-white/90 bg-white/80 shadow-inner flex justify-center items-center p-4"
+                ></div>
+
+                <!-- PANEL DERECHO -->
+                <div class="flex flex-col gap-4">
+
+                    <article class="fa-card">
+                        <h3 class="font-bold text-sky-950 mb-2">
+                            Una obra viva
+                        </h3>
+
+                        <p class="text-sky-900 text-sm leading-relaxed">
+                            Cada nueva imagen modifica la composición general y
+                            transforma el resultado final.
+                        </p>
+                    </article>
+
+                    <article class="fa-card">
+                        <h3 class="font-bold text-sky-950 mb-2">
+                            Participación abierta
+                        </h3>
+
+                        <p class="text-sky-900 text-sm leading-relaxed">
+                            Todas las personas pueden aportar nuevas capas para
+                            expandir la obra colectiva.
+                        </p>
+                    </article>
+
+                    <article class="fa-card">
+                        <h3 class="font-bold text-sky-950 mb-2">
+                            Construcción continua
+                        </h3>
+
+                        <p class="text-sky-900 text-sm leading-relaxed">
+                            La obra nunca queda terminada. Evoluciona con cada
+                            nuevo aporte recibido.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <script src="/p5/p5.min.js"></script>
+        <script src="/p5/colectivo.js"></script>
+
+    </div>
+</section>
+
+</main>
+
+<%- include('partials/foot') %>

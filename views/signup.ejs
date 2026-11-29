@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+    <main class="pagina-perfil-aero pagina-acceso">
+        <div class="ventana ventana-acceso">
+            <div class="barra-ventana barra-ventana--violeta">
+                <div class="barra-ventana-titulo">Crear una cuenta</div>
+            </div>
+            <div class="ventana-contenido">
+                <% if (locals.mensaje && mensaje.form==='signup' ) { %>
+                    <p class="aviso-perfil">
+                        <%= mensaje.texto %>
+                    </p>
+                    <% } %>
+
+                        <form id="signup" action="/signup" method="POST" class="formulario-acceso">
+                            <div class="grupo-campo-aero">
+                                <label class="etiqueta-campo-aero" for="signup-nombre">Nombre de usuario</label>
+                                <input class="campo-aero" type="text" id="signup-nombre" name="nombre" required>
+                            </div>
+                            <div class="grupo-campo-aero">
+                                <label class="etiqueta-campo-aero" for="signup-email">Correo electrónico</label>
+                                <input class="campo-aero" type="email" id="signup-email" name="email" required>
+                            </div>
+                            <div class="grupo-campo-aero">
+                                <label class="etiqueta-campo-aero" for="signup-password">Contraseña</label>
+                                <input class="campo-aero" type="password" id="signup-password" name="password"
+                                    required>
+                            </div>
+                            <button type="submit" class="boton-aero boton-acceso">Registrarse</button>
+                        </form>
+
+                        <p class="texto-ayuda-aero">¿Ya tenés cuenta? <a href="/login">Ingresá</a>.</p>
+            </div>
+        </div>
+    </main>
+    <%- include('partials/foot') %>

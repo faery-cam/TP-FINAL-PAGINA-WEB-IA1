@@ -1,0 +1,37 @@
+{
+  "name": "tp-final-pagina-web-ia1",
+  "version": "1.0.0",
+  "description": "Trabajo final para el segundo cuatrimestre de Informatica Aplicada 1 de la carrera Artes Multimediales y Electronicas dictada por la UNA",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon -e js,ejs,sql,json app.js",
+    "tailwind": "npx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/output.css --watch",
+    "tailwind:build": "npx @tailwindcss/cli -i ./public/css/input.css -o ./public/css/output.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faery-cam/TP-FINAL-PAGINA-WEB-IA1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/faery-cam/TP-FINAL-PAGINA-WEB-IA1/issues"
+  },
+  "homepage": "https://github.com/faery-cam/TP-FINAL-PAGINA-WEB-IA1#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.0.3",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "formidable": "^3.5.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "nodemon": "^3.1.14",
+    "tailwindcss": "^4.3.5"
+  }
+}

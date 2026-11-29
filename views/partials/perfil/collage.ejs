@@ -1,0 +1,127 @@
+<% if (images.length > 0) { %>
+
+<section class="seccion-collage">
+    <div class="ventana">
+        <div class="barra-ventana barra-ventana--violeta">
+            <div class="barra-ventana-titulo">Collage de <%= profile.visible_name %></div>
+        </div>
+        <div class="ventana-contenido">
+            <p class="texto-ayuda-aero">
+                <strong>Entrecapas</strong> es un collage generativo: el programa recorta fragmentos
+                de tus imágenes, los deforma y los apila en tres capas superpuestas. La gracia está
+                —como dice el nombre— en lo que aparece <strong>entre las capas</strong>: vas
+                "raspando" con el mouse para descubrir lo que hay debajo.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // le decimos al sketch de qué perfil es este collage; él pide
+        // las imágenes solo, con loadJSON('/obra/data/' + PERFIL_USERNAME).
+        window.PERFIL_USERNAME = <%- JSON.stringify(nombre) %>;
+    </script>
+
+    <div class="cuerpo-collage-perfil">
+        <div class="marco-collage-mediano">
+            <div id="contenedor-collage"></div>
+        </div>
+
+        <div class="columna-collage-botones">
+            <div class="panel-controles-collage">
+
+                <div class="grupo-herramientas">
+                    <div class="fila-encabezado-herramientas">
+                        <p class="titulo-grupo-herramientas">1. ¿Qué capa raspás?</p>
+                        <button type="button" class="boton-herramienta boton-herramienta-icono boton-descargar-esquina"
+                            onclick="downloadCollage()" title="Descargar imagen">⭳</button>
+                    </div>
+                    <div class="fila-herramientas">
+                        <button type="button" class="boton-herramienta activo" data-grupo="capa"
+                            onclick="rasparCapa(1, this)" title="Raspar la capa de arriba">Capa 1</button>
+                        <button type="button" class="boton-herramienta" data-grupo="capa"
+                            onclick="rasparCapa(2, this)" title="Raspar la capa del medio">Capa 2</button>
+                    </div>
+                </div>
+
+                <div class="grupo-herramientas">
+                    <p class="titulo-grupo-herramientas">2. Forma del pincel</p>
+                    <div class="fila-herramientas">
+                        <button type="button" class="boton-herramienta boton-forma activo" data-grupo="forma"
+                            onclick="setForma('circle', this)" title="Círculo"><span
+                                class="muestra-forma muestra-circle"></span></button>
+                        <button type="button" class="boton-herramienta boton-forma" data-grupo="forma"
+                            onclick="setForma('square', this)" title="Cuadrado"><span
+                                class="muestra-forma muestra-square"></span></button>
+                        <button type="button" class="boton-herramienta boton-forma" data-grupo="forma"
+                            onclick="setForma('rect', this)" title="Rectángulo"><span
+                                class="muestra-forma muestra-rect"></span></button>
+                        <button type="button" class="boton-herramienta boton-forma" data-grupo="forma"
+                            onclick="setForma('oval', this)" title="Óvalo"><span
+                                class="muestra-forma muestra-oval"></span></button>
+                        <button type="button" class="boton-herramienta boton-forma" data-grupo="forma"
+                            onclick="setForma('star', this)" title="Estrella"><span
+                                class="muestra-forma muestra-star">★</span></button>
+                    </div>
+                </div>
+
+                <div class="grupo-herramientas">
+                    <p class="titulo-grupo-herramientas">3. Tamaño del pincel</p>
+                    <div class="fila-herramientas">
+                        <button type="button" class="boton-herramienta" onclick="pincelMenos()"
+                            title="Pincel más chico">−</button>
+                        <span class="lector-tamano-pincel" id="lectorTamanoPincel">38 px</span>
+                        <button type="button" class="boton-herramienta" onclick="pincelMas()"
+                            title="Pincel más grande">+</button>
+                    </div>
+                </div>
+
+                <div class="grupo-herramientas">
+                    <p class="titulo-grupo-herramientas">Deshacer / limpiar</p>
+                    <div class="fila-herramientas">
+                        <button type="button" class="boton-herramienta boton-herramienta-icono" onclick="undo()"
+                            title="Deshacer">↶</button>
+                        <button type="button" class="boton-herramienta boton-herramienta-icono" onclick="redo()"
+                            title="Rehacer">↷</button>
+                        <button type="button" class="boton-herramienta boton-herramienta-icono"
+                            onclick="clearScratch()" title="Limpiar raspado">✕</button>
+                    </div>
+                </div>
+
+                <div class="grupo-herramientas">
+                    <p class="titulo-grupo-herramientas">Nueva composición</p>
+                    <div class="fila-herramientas">
+                        <button type="button" class="boton-herramienta" onclick="nuevoCollage()"
+                            title="Nuevo collage: regenera las 3 capas">Todo</button>
+                        <button type="button" class="boton-herramienta" onclick="regenLayer('A')"
+                            title="Nueva capa 1">1</button>
+                        <button type="button" class="boton-herramienta" onclick="regenLayer('B')"
+                            title="Nueva capa 2">2</button>
+                        <button type="button" class="boton-herramienta" onclick="regenLayer('C')"
+                            title="Nueva capa 3">3</button>
+                    </div>
+                </div>
+
+                <div class="grupo-herramientas" id="controles-collage">
+                    <p class="titulo-grupo-herramientas">Ajustes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="caja-indicaciones-collage">
+        <p class="titulo-grupo-herramientas">Cómo usarlo</p>
+        <ol class="lista-pasos-collage">
+            <li>Elegí qué capa vas a raspar ("Capa 1" o "Capa 2").</li>
+            <li>Elegí la forma y el tamaño del pincel.</li>
+            <li>Mantené apretado el mouse y arrastralo sobre el collage para raspar.</li>
+            <li>Si te confundís: "Deshacer", "Rehacer" o "Limpiar raspado".</li>
+            <li>Para probar otra composición: "Nuevo collage" o "Nueva capa 1/2/3".</li>
+            <li>Cuando te guste el resultado, "Descargar imagen".</li>
+        </ol>
+    </div>
+
+    <script src="/p5/p5.min.js"></script>
+    <script src="/p5/collage.js"></script>
+</section>
+
+<% } %>

@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+    <main class="pagina-perfil-aero pagina-acceso">
+        <div class="ventana ventana-acceso">
+            <div class="barra-ventana barra-ventana--lima">
+                <div class="barra-ventana-titulo">Iniciar sesión</div>
+            </div>
+            <div class="ventana-contenido">
+                <% if (locals.mensaje && mensaje.form==='login' ) { %>
+                    <p class="aviso-perfil">
+                        <%= mensaje.texto %>
+                    </p>
+                    <% } %>
+
+                        <form id="login" action="/login" method="POST" class="formulario-acceso">
+                            <div class="grupo-campo-aero">
+                                <label class="etiqueta-campo-aero" for="login-nombre">Nombre de usuario</label>
+                                <input class="campo-aero" type="text" id="login-nombre" name="nombre" required>
+                            </div>
+                            <div class="grupo-campo-aero">
+                                <label class="etiqueta-campo-aero" for="login-password">Contraseña</label>
+                                <input class="campo-aero" type="password" id="login-password" name="password"
+                                    required>
+                            </div>
+                            <button type="submit" class="boton-aero boton-acceso">Ingresar</button>
+                        </form>
+
+                        <p class="texto-ayuda-aero">¿No tenés cuenta? <a href="/signup">Registrate</a>.</p>
+            </div>
+        </div>
+    </main>
+    <%- include('partials/foot') %>

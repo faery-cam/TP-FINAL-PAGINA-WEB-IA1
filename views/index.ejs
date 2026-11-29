@@ -1,0 +1,75 @@
+<%- include('partials/head') %>
+    <main class="pagina-perfil-aero">
+
+        <div class="encabezado-pagina">
+            <h1 class="titulo-pagina">Entrecapas</h1>
+            <p class="texto-ayuda-aero">
+                Entrecapas es una obra visual colectiva: cada persona suma sus propias imágenes, y
+                el programa recorta fragmentos y texturas de todas ellas, las deforma y las apila
+                en capas que se mezclan con las del resto de la comunidad. Capa sobre capa, la obra
+                nunca queda quieta — cada visita la encuentra un poco distinta.
+            </p>
+            <% if (cantidadObras> 0) { %>
+                <div class="fila-estadisticas-inicio">
+                    <span class="etiqueta-aero">
+                        <%= cantidadObras %> obras
+                    </span>
+                    <span class="etiqueta-aero">
+                        <%= cantidadArtistas %> artistas
+                    </span>
+                </div>
+                <% } %>
+        </div>
+
+        <div class="contenedor-experiencia">
+            <div class="marco-obra-colectiva">
+                <% if (hayObras) { %>
+                    <div id="obra-comunitaria"></div>
+
+                    <script src="/p5/p5.min.js"></script>
+                    <script src="/p5/colectivo.js"></script>
+                    <% } else { %>
+                        <div class="aviso-sin-obras">
+                            <p>Todavía no hay obras. Sé la primera persona en sumar la tuya.</p>
+                        </div>
+                        <% } %>
+            </div>
+
+            <div class="info-experiencia">
+                <div class="tarjeta-aero">
+                    <h2>¿Cómo se arma?</h2>
+                    <p>
+                        Cada vez que alguien entra a esta página, el programa le pide al servidor
+                        todas las imágenes que subió la comunidad, recorta pedazos y texturas de
+                        cada una, las deforma (ondas, glitch, espejado) y las va apilando en varias
+                        capas sueltas que se mueven solas. Por eso nunca se ve exactamente igual dos
+                        veces.
+                    </p>
+                </div>
+
+                <div class="tarjeta-aero">
+                    <h2>
+                        <%= locals.usuario ? 'Sumá tu aporte' : 'Participá' %>
+                    </h2>
+                    <p>
+                        <% if (locals.usuario) { %>
+                            Subí tus propias imágenes desde tu perfil para que también formen parte
+                            de la obra colectiva, y armá tu propio collage individual.
+                            <% } else { %>
+                                Creá una cuenta para subir tus imágenes y tener tu propio collage, o
+                                ingresá si ya tenés una.
+                                <% } %>
+                    </p>
+                    <div class="fila-botones-inicio">
+                        <% if (locals.usuario) { %>
+                            <a href="/user/perfil" class="boton-aero">Ir a mi perfil</a>
+                            <% } else { %>
+                                <a href="/signup" class="boton-aero">Registrarse</a>
+                                <a href="/login" class="boton-aero">Ingresar</a>
+                                <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <%- include('partials/foot') %>

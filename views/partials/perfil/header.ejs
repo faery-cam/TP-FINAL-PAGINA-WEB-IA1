@@ -1,0 +1,36 @@
+<div class="ventana">
+    <div class="barra-ventana">
+        <div class="barra-ventana-titulo">Perfil</div>
+    </div>
+    <div class="ventana-contenido cabecera-perfil">
+        <% if (profile.picture) { %>
+            <img class="avatar-perfil" src="/uploads/profileAvatar/<%= profile.picture %>"
+                alt="Foto de perfil de <%= nombre %>">
+            <% } else { %>
+                <div class="avatar-perfil avatar-vacio" aria-hidden="true"></div>
+                <% } %>
+
+                    <div class="info-perfil-texto">
+                        <h1 class="titulo-perfil">
+                            <%= profile.visible_name %>
+                        </h1>
+                        <p class="arroba-perfil">@<%= nombre %>
+                        </p>
+                        <% if (profile.bio) { %>
+                            <p class="bio-perfil">
+                                <%= profile.bio %>
+                            </p>
+                            <% } %>
+
+                                <% if (logueado) { %>
+                                    <% if (view==='config' ) { %>
+                                        <a href="/user/perfil" class="boton-aero boton-chico-perfil">Volver al
+                                            perfil</a>
+                                        <% } else { %>
+                                            <a href="/user/perfil?view=config"
+                                                class="boton-aero boton-chico-perfil">Editar perfil</a>
+                                            <% } %>
+                                                <% } %>
+                    </div>
+    </div>
+</div>

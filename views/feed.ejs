@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+    <main class="pagina-perfil-aero">
+
+        <div class="encabezado-pagina">
+            <h1 class="titulo-pagina">Feed</h1>
+            <p class="texto-ayuda-aero">Todo lo que fue subiendo la comunidad, mezclado al azar.</p>
+        </div>
+
+        <div class="ventana">
+            <div class="barra-ventana barra-ventana--rosa">
+                <div class="barra-ventana-titulo">Obras de la comunidad</div>
+            </div>
+            <div class="ventana-contenido">
+                <% if (obras.length===0) { %>
+                    <p class="texto-ayuda-aero">Todavía no hay obras para mostrar.</p>
+                    <% } else { %>
+                        <div class="grilla-feed">
+                            <% obras.forEach(obra=> { %>
+                                <a class="tarjeta-feed" href="/user/<%= obra.user %>">
+                                    <img class="imagen-feed" src="<%= obra.url %>"
+                                        alt="Obra de <%= obra.nombreVisible %>">
+                                    <span class="pie-tarjeta-feed">
+                                        <strong>
+                                            <%= obra.nombreVisible %>
+                                        </strong>
+                                        @<%= obra.user %>
+                                            <% if (obra.filedesc) { %>
+                                                <em>
+                                                    <%= obra.filedesc %>
+                                                </em>
+                                                <% } %>
+                                    </span>
+                                </a>
+                                <% }) %>
+                        </div>
+                        <% } %>
+            </div>
+        </div>
+    </main>
+    <%- include('partials/foot') %>

@@ -1,0 +1,20 @@
+<div class="ventana">
+    <div class="barra-ventana barra-ventana--lima">
+        <div class="barra-ventana-titulo">Subir obras</div>
+    </div>
+    <div class="ventana-contenido">
+        <form class="form-subir-obras" action="/user/perfil/obras" method="POST" enctype="multipart/form-data">
+            <div class="grupo-campo-aero">
+                <label class="etiqueta-campo-aero" for="obrasID">Archivos de imagen</label>
+                <input class="campo-aero" type="file" name="obras" id="obrasID" accept="image/*" multiple required>
+            </div>
+            <div class="grupo-campo-aero">
+                <label class="etiqueta-campo-aero" for="descID">Descripción</label>
+                <input class="campo-aero" type="text" name="descImg" id="descID" required>
+            </div>
+            <button type="submit" class="boton-aero">Publicar</button>
+        </form>
+        <p class="texto-ayuda-aero">Podés tener hasta 30 obras. Recomendamos subir 10 o más para que la obra
+            comunitaria se vea mejor.</p>
+    </div>
+</div>

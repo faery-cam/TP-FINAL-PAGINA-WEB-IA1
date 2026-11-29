@@ -1,0 +1,29 @@
+<div class="ventana">
+    <div class="barra-ventana barra-ventana--lima">
+        <div class="barra-ventana-titulo">Configuración</div>
+    </div>
+    <div class="ventana-contenido">
+        <form action="/user/perfil/datos" method="POST">
+            <div class="grupo-campo-aero">
+                <label class="etiqueta-campo-aero" for="visible_name">Nombre:</label>
+                <input class="campo-aero" type="text" id="visible_name" name="visible_name"
+                    value="<%= profile.visible_name %>" maxlength="40" required>
+            </div>
+            <div class="grupo-campo-aero">
+                <label class="etiqueta-campo-aero" for="bio">Bio</label>
+                <textarea class="campo-aero" id="bio" name="bio" maxlength="300" rows="4"><%= profile.bio %></textarea>
+            </div>
+            <button type="submit" class="boton-aero boton-chico-perfil">Guardar</button>
+        </form>
+
+        <hr class="separador-aero">
+
+        <form action="/user/perfil/avatar" method="POST" enctype="multipart/form-data">
+            <div class="grupo-campo-aero">
+                <label class="etiqueta-campo-aero" for="picture">Foto de perfil:</label>
+                <input class="campo-aero" type="file" id="picture" name="picture" accept="image/*" required>
+            </div>
+            <button type="submit" class="boton-aero boton-chico-perfil">Guardar foto</button>
+        </form>
+    </div>
+</div>

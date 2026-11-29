@@ -1,0 +1,29 @@
+<div class="ventana">
+    <div class="barra-ventana barra-ventana--rosa">
+        <div class="barra-ventana-titulo">Obras (<%= images.length %>)</div>
+    </div>
+    <div class="ventana-contenido">
+        <% if (images.length===0) { %>
+            <p class="texto-ayuda-aero">Todavía no hay obras.</p>
+            <% } %>
+
+                <div class="galeria-obras">
+                    <% images.forEach(img=> { %>
+                        <figure class="obra-galeria">
+                            <img class="imagen-aero" src="<%= img.url %>" alt="Obra de <%= nombre %>">
+                            <% if (img.filedesc) { %>
+                                <figcaption>
+                                    <%= img.filedesc %>
+                                </figcaption>
+                                <% } %>
+                                    <% if (logueado) { %>
+                                        <form action="/user/perfil/obras/borrar" method="POST">
+                                            <input type="hidden" name="archivo" value="<%= img.filehash %>">
+                                            <button type="submit" class="boton-borrar-obra">Borrar obra</button>
+                                        </form>
+                                        <% } %>
+                        </figure>
+                        <% }) %>
+                </div>
+    </div>
+</div>

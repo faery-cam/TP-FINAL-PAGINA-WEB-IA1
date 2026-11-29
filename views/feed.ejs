@@ -1,0 +1,66 @@
+<%- include('partials/head') %>
+
+<body class="fa-bg">
+
+<main class="p-4 md:p-8">
+
+  <div class="fa-window fa-window--wide">
+
+    <!-- BARRA SUPERIOR -->
+    <div class="fa-titlebar">
+      <span class="barra-ventana-titulo">Feed — Entrecapas</span>
+      <div class="fa-titlebar-dots" aria-hidden="true">
+        <span class="fa-titlebar-dot fa-titlebar-dot--cyan"></span>
+        <span class="fa-titlebar-dot fa-titlebar-dot--lime"></span>
+        <span class="fa-titlebar-dot fa-titlebar-dot--aqua"></span>
+      </div>
+    </div>
+
+    <div class="login-body space-y-6">
+
+      <!-- ENCABEZADO -->
+      <header class="login-header">
+        <div class="login-orb" aria-hidden="true">✦</div>
+        <div class="login-eyebrow">Comunidad / Explorar</div>
+        <h1 class="login-title">Feed</h1>
+        <p class="login-subtitle">Obras recientes compartidas por los artistas de la comunidad.</p>
+        <div class="mt-3">
+          <span class="fa-pill-badge"><%= obras.length %> obras</span>
+        </div>
+      </header>
+
+      <% if (obras.length === 0) { %>
+        <div class="fa-card text-center">
+          <p class="login-subtitle">Todavía no hay obras para mostrar.</p>
+        </div>
+      <% } %>
+
+      <section id="feed" class="fa-card">
+        <div class="fa-grid">
+          <% obras.forEach(obra => { %>
+            <a href="/user/<%= obra.user %>" class="fa-card p-3 flex flex-col gap-3 no-underline">
+              <div class="fa-grid-item">
+                <img src="<%= obra.url %>" alt="Obra de <%= obra.nombreVisible %>">
+              </div>
+
+              <span class="fa-label">
+                <%= obra.nombreVisible %> @<%= obra.user %>
+              </span>
+            </a>
+          <% }) %>
+        </div>
+      </section>
+
+      <footer class="login-footer">
+        Entrecapas — Espacio de creación Frutiger Aero
+      </footer>
+
+    </div>
+
+  </div>
+
+</main>
+
+</body>
+
+<%- include('partials/foot') %>

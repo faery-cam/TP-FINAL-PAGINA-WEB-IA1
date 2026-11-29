@@ -1,191 +1,22 @@
 <%- include('partials/head') %>
+    <main class="pagina-perfil-aero">
+        <%- include('partials/perfil/header') %>
 
-<body class="fa-bg">
+            <% if (locals.aviso) { %>
+                <p>
+                    <%= aviso %>
+                </p>
+                <% } %>
+                    <% if (view==='config' ) { %>
+                        <%- include('partials/perfil/config') %>
+                            <% } else { %>
+                                <% if (logueado) { %>
+                                    <%- include('partials/perfil/subirObras') %>
+                                        <% } %>
 
-<main class="p-4 md:p-8">
+                                            <%- include('partials/perfil/galeria') %>
+                                                <%- include('partials/perfil/collage') %>
 
-  <div class="fa-window fa-window--wide">
-
-    <!-- BARRA SUPERIOR -->
-    <div class="fa-titlebar">
-      <span>💧 Perfil de <%= nombre %> — Entrecapas</span>
-      <div class="fa-titlebar-dots" aria-hidden="true">
-        <span class="fa-titlebar-dot fa-titlebar-dot--cyan"></span>
-        <span class="fa-titlebar-dot fa-titlebar-dot--lime"></span>
-        <span class="fa-titlebar-dot fa-titlebar-dot--aqua"></span>
-      </div>
-    </div>
-
-    <div class="login-body space-y-6">
-
-      <!-- ENCABEZADO -->
-      <header class="login-header">
-        <div class="login-orb" aria-hidden="true">✦</div>
-        <div class="login-eyebrow">Espacio de artista / Comunidad</div>
-        <h1 class="login-title">Perfil de <%= nombre %></h1>
-        <p class="login-subtitle">Tu espacio personal para compartir, experimentar y crear.</p>
-        <div class="mt-3">
-          <span class="fa-pill-badge">✦ Artista verificado</span>
-        </div>
-      </header>
-
-      <!-- SUBIR OBRAS -->
-      <section class="fa-card">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <div class="login-eyebrow">01 / Galería</div>
-            <h2 class="text-xl font-extrabold text-[#0369a1]">Subir obras</h2>
-          </div>
-          <span class="fa-pill-badge">✧ Nuevo aporte</span>
-        </div>
-
-        <form
-          action="/user/perfil/obras"
-          method="POST"
-          enctype="multipart/form-data"
-          class="login-form"
-        >
-          <div class="fa-field">
-            <label for="obras-input" class="fa-label">Seleccioná tus imágenes</label>
-            <input
-              id="obras-input"
-              type="file"
-              name="obras"
-              accept="image/*"
-              multiple
-              required
-              class="fa-input"
-            >
-          </div>
-
-          <button type="submit" class="fa-btn-fresh">
-            ✨ Publicar obras
-          </button>
-        </form>
-
-        <p class="login-subtitle mt-3 text-sm">
-          Podés subir hasta 30 obras. Recomendamos subir 10 o más para que la obra comunitaria se vea mejor.
-        </p>
-      </section>
-
-      <div class="login-divider">Archivo personal</div>
-
-      <!-- GALERÍA -->
-      <section class="fa-card">
-        <div class="flex items-center justify-between gap-2 mb-4">
-          <div>
-            <div class="login-eyebrow">02 / Archivo personal</div>
-            <h2 class="text-xl font-extrabold text-[#0369a1]">Mis obras</h2>
-          </div>
-          <span class="fa-pill-badge"><%= imagenes.length %> archivos</span>
-        </div>
-
-        <div class="fa-grid">
-          <% imagenes.forEach(imagen => { %>
-            <div class="fa-grid-item">
-              <img
-                src="/uploads/<%= nombre %>/<%= imagen %>"
-                alt="Obra de <%= nombre %>"
-              >
-            </div>
-          <% }) %>
-        </div>
-      </section>
-
-      <div class="login-divider">Generador visual</div>
-
-      <!-- COLLAGE -->
-      <section class="fa-card">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <div class="login-eyebrow">03 / Generador visual</div>
-            <h2 class="text-xl font-extrabold text-[#0369a1]">Mi collage — Entrecapas</h2>
-          </div>
-          <span class="fa-pill-badge">🌐 Interactivo</span>
-        </div>
-
-        <div class="login-subtitle space-y-1 mb-4">
-          <p>
-            <strong>Entrecapas</strong> es un collage generativo creado a partir de las imágenes que suben los artistas de la comunidad.
-          </p>
-          <p>
-            Arrastrá el mouse sobre la superficie para descubrir las capas ocultas.
-          </p>
-        </div>
-
-        <script type="application/json" id="datos-collage">
-          <%- JSON.stringify(
-            imagenes.map(img => '/uploads/' + nombre + '/' + img)
-          ) %>
-        </script>
-
-        <script>
-          window.URLS_IMAGENES =
-            JSON.parse(document.getElementById('datos-collage').textContent);
-        </script>
-
-        <!-- CANVAS -->
-        <div id="contenedor-collage" class="fa-canvas-frame"></div>
-
-        <!-- CONTROLES -->
-        <div id="controles-collage" class="mt-4 space-y-3">
-
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="fa-label mr-1">Capas:</span>
-            <button type="button" class="fa-btn" onclick="rasparCapa(1)">Capa 1</button>
-            <button type="button" class="fa-btn" onclick="rasparCapa(2)">Capa 2</button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="fa-label mr-1">Edición:</span>
-            <button type="button" class="fa-btn" onclick="undo()">↶ Deshacer</button>
-            <button type="button" class="fa-btn" onclick="redo()">↷ Rehacer</button>
-            <button type="button" class="fa-btn" onclick="clearScratch()">Limpiar</button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="fa-label mr-1">Pincel:</span>
-            <button type="button" class="fa-btn" onclick="setForma('circle')">Círculo</button>
-            <button type="button" class="fa-btn" onclick="setForma('square')">Cuadrado</button>
-            <button type="button" class="fa-btn" onclick="setForma('rect')">Rectángulo</button>
-            <button type="button" class="fa-btn" onclick="setForma('oval')">Óvalo</button>
-            <button type="button" class="fa-btn" onclick="setForma('star')">Estrella</button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="fa-label mr-1">Tamaño:</span>
-            <button type="button" class="fa-btn" onclick="pincelMenos()">− Pincel</button>
-            <button type="button" class="fa-btn" onclick="pincelMas()">＋ Pincel</button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="fa-label mr-1">Regenerar:</span>
-            <button type="button" class="fa-btn-fresh" onclick="regenLayer('A')">Capa 1</button>
-            <button type="button" class="fa-btn-fresh" onclick="regenLayer('B')">Capa 2</button>
-            <button type="button" class="fa-btn-fresh" onclick="regenLayer('C')">Capa 3</button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2 pt-2">
-            <button type="button" class="fa-btn-fresh" onclick="nuevoCollage()">✧ Nuevo collage</button>
-            <button type="button" class="fa-btn-fresh" onclick="downloadCollage()">↓ Descargar</button>
-          </div>
-
-        </div>
-      </section>
-
-      <footer class="login-footer">
-        Entrecapas — Espacio de creación Frutiger Aero
-      </footer>
-
-    </div>
-
-  </div>
-
-</main>
-
-<script src="/p5/p5.min.js"></script>
-<script src="/p5/collage.js"></script>
-
-</body>
-
-<%- include('partials/foot') %>
+                                                    <% } %>
+    </main>
+    <%- include('partials/foot') %>

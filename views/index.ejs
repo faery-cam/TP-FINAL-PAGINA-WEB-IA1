@@ -23,22 +23,55 @@
                 cada aporte se mezcla con el de los demás, capa sobre capa.
             </p>
 
-            <div class="mt-6 flex flex-wrap gap-3">
-                <% if (locals.usuario) { %>
-                    <a href="/user/perfil" class="fa-btn-fresh">
-                        Ir a mi perfil
-                    </a>
-                <% } else { %>
-                    <a href="/user/signup" class="fa-btn-fresh">
-                        Sumate
-                    </a>
+<!-- if nuevo -->
+        <section>
 
-                    <a href="/user/login" class="fa-btn">
-                        Ya tengo cuenta
-                    </a>
-                <% } %>
-            </div>
-        </div>
+            <% if (urlsObra.length>0) { %>
+                <script type="application/json" id="datos-obra">
+                <%- JSON.stringify(urlsObra) %>
+            </script>
+                <script>
+                    window.URLS_IMAGENES = JSON.parse(document.getElementById('datos-obra').textContent);
+                </script>
+
+                <div id="obra-comunitaria"></div>
+
+                <script src="/p5/p5.min.js"></script>
+                <script src="/p5/colectivo.js"></script>
+                <% } else { %>
+                    <p>Todavía no hay obras. Sé la primer persona en sumar la tuya.</p>
+                    <% } %>
+        </section>
+
+        <section id="acceso">
+<div class="mt-6 flex flex-wrap gap-3">
+            <% if (locals.usuario) { %>
+                <a href="/user/perfil">Ir a mi perfil</a>
+                <% } else { %>
+
+                    <div>
+                        <button type="button" data-form="login"  class="fa-btn">Ingresar</button>
+                        <button type="button" data-form="signup"  class="fa-btn-fresh">Registrarse</button>
+                    </div>
+
+                    <script>
+                        const botones = document.querySelectorAll('[data-form]');
+                        const formularios = document.querySelectorAll('#acceso form');
+
+                        botones.forEach(boton => boton.addEventListener('click', () => mostrar(boton.dataset.form)));
+                        mostrar(location.hash.slice(1));
+                        window.addEventListener('hashchange', () => mostrar(location.hash.slice(1)));
+
+                        function mostrar(id) {
+                            formularios.forEach(form => form.hidden = form.id !== id);
+                        }
+                    </script>
+                    <% } %>
+             </div>       
+        </section>
+            
+        
+            
     </section>
 
   <section class="fa-window">
@@ -110,8 +143,6 @@
 
         </div>
 
-        <script src="/p5/p5.min.js"></script>
-        <script src="/p5/colectivo.js"></script>
 
     </div>
 </section>

@@ -1,6 +1,25 @@
 <%- include('partials/head') %>
-    <main>
-        <h1>No encontramos esa página :s</h1>
-        <a href="/">Volver al Inicio</a>
+    <main class="pagina-perfil-aero">
+
+        <div class="encabezado-pagina">
+            <h1 class="titulo-pagina">Error 404</h1>
+            <p class="texto-ayuda-aero">Esta página se perdió entre las capas.</p>
+        </div>
+
+        <div class="ventana">
+            <div class="barra-ventana barra-ventana--violeta">
+                <div class="barra-ventana-titulo">No encontramos esa página</div>
+            </div>
+            <div class="ventana-contenido">
+                <p class="texto-ayuda-aero">
+                    Puede que el enlace esté roto, que la dirección esté mal escrita,
+                    o que ese perfil ya no exista.
+                </p>
+                <div class="fila-botones-inicio">
+                    <a href="/" class="boton-aero">Volver al inicio</a>
+                    <a href="/feed" class="boton-aero">Ir al feed</a>
+                </div>
+            </div>
+        </div>
     </main>
     <%- include('partials/foot') %>

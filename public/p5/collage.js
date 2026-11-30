@@ -45,6 +45,7 @@ const NUM_BG_LAYERS = 10; // texturas distintas que se mezclan en el fondo
 
 let densitySlider = null;
 let eraseSlider = null;
+let tamanoSlider = null;
 
 // tintes de acento (sale uno random en pickTint)
 const PALETTE = [
@@ -144,7 +145,9 @@ async function setup() {
   redraw();
 }
 
-// sliders HTML, metidos en el grupo "Ajustes" del panel de herramientas
+// sliders HTML. La densidad queda en el grupo "Ajustes"; el tamaño y la
+// opacidad del pincel se meten directo en el grupo "Pincel" (ver
+// collage.ejs), al lado de la forma, que es donde tiene más sentido verlos.
 // (estilo en input.css: .texto-control-collage / .slider-collage)
 function createSliders() {
   const l1 = createDiv('Densidad de recortes (menos ←→ más):');
@@ -155,12 +158,20 @@ function createSliders() {
   densitySlider.parent('controles-collage');
   densitySlider.changed(onDensityChanged);
 
-  const l2 = createDiv('Opacidad del borrado (suave ←→ total):');
-  l2.class('texto-control-collage');
-  l2.parent('controles-collage');
+  tamanoSlider = createSlider(BRUSH_MIN, BRUSH_MAX, BRUSH_SIZE, 1);
+  tamanoSlider.class('slider-collage');
+  tamanoSlider.parent('controlesTamanoPincel');
+  tamanoSlider.input(onTamanoSliderCambiado);
+
   eraseSlider = createSlider(5, 100, 100, 5);
   eraseSlider.class('slider-collage');
-  eraseSlider.parent('controles-collage');
+  eraseSlider.parent('controlesOpacidadPincel');
+}
+
+function onTamanoSliderCambiado() {
+  brushSize = tamanoSlider.value();
+  actualizarLectorTamano();
+  redraw();
 }
 
 async function onDensityChanged() {
@@ -247,8 +258,10 @@ function setForma(f, el) {
   redraw();
 }
 
-function pincelMas() { brushSize = constrain(brushSize + 10, BRUSH_MIN, BRUSH_MAX); actualizarLectorTamano(); redraw(); }
-function pincelMenos() { brushSize = constrain(brushSize - 10, BRUSH_MIN, BRUSH_MAX); actualizarLectorTamano(); redraw(); }
+// quedan como atajo de teclado (+/-); ya no tienen botón propio, el control
+// visual es el slider de "Tamaño" del grupo Pincel
+function pincelMas() { brushSize = constrain(brushSize + 10, BRUSH_MIN, BRUSH_MAX); sincronizarSliderTamano(); redraw(); }
+function pincelMenos() { brushSize = constrain(brushSize - 10, BRUSH_MIN, BRUSH_MAX); sincronizarSliderTamano(); redraw(); }
 
 // resalta el botón clickeado y apaga el resto de su mismo grupo
 // (data-grupo="capa" o "forma")
@@ -261,6 +274,14 @@ function marcarActivo(el, grupo) {
 function actualizarLectorTamano() {
   const lector = document.getElementById('lectorTamanoPincel');
   if (lector) lector.textContent = Math.round(brushSize) + ' px';
+}
+
+// cuando brushSize cambia desde otro lado que no es el slider (teclado,
+// rueda del mouse), hay que mover el slider a mano para que no quede
+// desincronizado de lo que se ve en el número
+function sincronizarSliderTamano() {
+  actualizarLectorTamano();
+  if (tamanoSlider) tamanoSlider.value(brushSize);
 }
 
 // regenera una sola capa y vuelve el raspado al estado inicial (los
@@ -292,11 +313,12 @@ function mouseMoved() {
   redraw();
 }
 
-// rueda del mouse: cambia el tamaño del pincel
+// rueda del mouse: cambia el tamaño del pincel (lo mismo que el slider
+// "Tamaño" del grupo Pincel; por eso el aviso en "Cómo usarlo")
 function mouseWheel(event) {
   if (onCanva) {
     brushSize = constrain(brushSize - event.delta * 0.1, BRUSH_MIN, BRUSH_MAX);
-    actualizarLectorTamano();
+    sincronizarSliderTamano();
     redraw();
     return false; // que no scrollee la página
   }

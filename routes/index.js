@@ -20,18 +20,15 @@ router.get('/', (req, res, next) => {
     const cantidadObras = obras.length;
     const cantidadArtistas = new Set(obras.map(o => o.username)).size;
 
-    const mensaje = req.session.mensaje;
-    delete req.session.mensaje;
-
-    res.render('index', { hayObras: cantidadObras > 0, cantidadObras, cantidadArtistas, mensaje });
+    res.render('index', { hayObras: cantidadObras > 0, cantidadObras, cantidadArtistas });
 });
 
 router.get('/signup', (req, res) => {
-    res.render('signup');
+    res.render('signup', { mensaje: tomarMensaje(req) });
 });
 
 router.get('/login', (req, res) => {
-    res.render('login');
+    res.render('login', { mensaje: tomarMensaje(req) });
 });
 
 router.post('/signup', (req, res) => {
@@ -105,4 +102,14 @@ function mezclar(arr) {
 function mensajeError(req, res, form, texto) {
     req.session.mensaje = { form, texto };
     res.redirect('/' + form);
+}
+
+// Saca de la sesión el aviso que dejó mensajeError (si hay) y lo borra, así
+// el formulario lo muestra una sola vez y no queda pegado en las visitas
+// siguientes. Sin esto, la vista nunca recibe el mensaje y los errores de
+// login/registro quedan mudos.
+function tomarMensaje(req) {
+    const mensaje = req.session.mensaje;
+    delete req.session.mensaje;
+    return mensaje;
 }

@@ -10,7 +10,8 @@
                 <div class="galeria-obras">
                     <% images.forEach(img=> { %>
                         <figure class="obra-galeria">
-                            <img class="imagen-aero" src="<%= img.url %>" alt="Obra de <%= nombre %>">
+                            <img class="imagen-aero imagen-clickeable" src="<%= img.url %>"
+                                alt="Obra de <%= nombre %>" onclick="abrirImagenGrande(this)">
                             <% if (img.filedesc) { %>
                                 <figcaption>
                                     <%= img.filedesc %>
@@ -27,3 +28,24 @@
                 </div>
     </div>
 </div>
+
+<!-- visor de imagen grande: una sola capa que se reutiliza para cualquier
+     obra en la que se haga clic (ver abrirImagenGrande / cerrarImagenGrande) -->
+<div class="visor-imagen" id="visorImagen" onclick="cerrarImagenGrande()">
+    <button type="button" class="boton-cerrar-visor" onclick="cerrarImagenGrande()" title="Cerrar">✕</button>
+    <img id="visorImagenImg" src="" alt="" onclick="event.stopPropagation()">
+</div>
+
+<script>
+    function abrirImagenGrande(img) {
+        document.getElementById('visorImagenImg').src = img.src;
+        document.getElementById('visorImagenImg').alt = img.alt;
+        document.getElementById('visorImagen').classList.add('activo');
+    }
+    function cerrarImagenGrande() {
+        document.getElementById('visorImagen').classList.remove('activo');
+    }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') cerrarImagenGrande();
+    });
+</script>

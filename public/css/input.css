@@ -23,10 +23,10 @@
 
     /* FONDOS */
     --fondo-general: linear-gradient(135deg,
-            #d8f5ff,
-            #f1e9ff,
-            #ffe3f3,
-            #d8f5ff);
+            #140b2e,
+            #2a1250,
+            #3d1240,
+            #140b2e);
 
     --gradiente-xp: linear-gradient(to bottom,
             #5ba8f5 0%,
@@ -324,10 +324,10 @@ img {
 }
 
 .campo-aero:focus {
-    border-color: var(--azul-xp);
+    border-color: var(--rosa-y2k);
     box-shadow:
         inset 0 1px 3px rgba(0, 50, 100, 0.1),
-        0 0 0 3px rgba(57, 152, 232, 0.2);
+        0 0 0 3px rgba(255, 63, 192, 0.25);
 }
 
 .campo-aero::placeholder {
@@ -617,13 +617,19 @@ img {
     align-items: center;
     gap: 12px;
     margin: 0;
-    color: var(--azul-profundo);
+    color: #ffffff;
     font-family: var(--fuente-pixel);
     font-size: 22px;
     line-height: 1.5;
     text-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.95),
-        0 2px 6px rgba(0, 60, 130, 0.18);
+        0 0 10px rgba(255, 63, 192, 0.65),
+        0 0 22px rgba(168, 85, 247, 0.45);
+}
+
+/* el encabezado de inicio/feed va directo sobre el fondo oscuro de la
+   página (no adentro de una tarjeta blanca), así que su texto va claro */
+.encabezado-pagina .texto-ayuda-aero {
+    color: #e3d9f7;
 }
 
 .titulo-pagina::before {
@@ -756,9 +762,50 @@ img {
 }
 
 .ventana-acceso {
+    position: relative;
     width: 100%;
     max-width: 380px;
     margin-top: 24px;
+    outline: 3px dashed var(--violeta-y2k);
+    outline-offset: 6px;
+}
+
+/* stickers pixel extra en las esquinas, solo acá: login/signup son una
+   sola tarjeta chica, así que se banca más "cargada" sin verse saturada */
+.ventana-acceso::before,
+.ventana-acceso::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+}
+
+.ventana-acceso::before {
+    bottom: 14px;
+    left: 12px;
+    background-color: var(--amarillo-y2k);
+    -webkit-mask-image: var(--doodle-destello);
+    mask-image: var(--doodle-destello);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.ventana-acceso::after {
+    right: 12px;
+    bottom: 14px;
+    width: 22px;
+    height: 19px;
+    background-color: var(--rosa-y2k);
+    -webkit-mask-image: var(--doodle-corazon);
+    mask-image: var(--doodle-corazon);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    transform: rotate(10deg);
 }
 
 .formulario-acceso {
@@ -844,19 +891,37 @@ img {
     border-radius: 8px;
 }
 
-/* ETIQUETAS DE CAMPOS DE FORMULARIO (subir obras, config) */
+/* ETIQUETAS DE CAMPOS DE FORMULARIO (subir obras, config, login, signup) */
 
 .etiqueta-campo-aero {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 4px;
     color: #17558c;
-    font-size: 12.5px;
+    font-size: 15px;
     font-weight: bold;
+}
+
+.etiqueta-campo-aero::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    background-color: var(--violeta-y2k);
+    -webkit-mask-image: var(--doodle-destello);
+    mask-image: var(--doodle-destello);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
 }
 
 .grupo-campo-aero {
     display: flex;
     flex-direction: column;
+    padding-left: 10px;
+    border-left: 3px solid var(--violeta-y2k);
 }
 
 .grupo-campo-aero+.grupo-campo-aero {
@@ -911,7 +976,7 @@ img {
     width: 100%;
     overflow: hidden;
     color: #356085;
-    font-size: 11px;
+    font-size: 14px;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
@@ -919,7 +984,7 @@ img {
 .boton-borrar-obra {
     padding: 2px 10px;
     color: #a33a3a;
-    font-size: 11px;
+    font-size: 13px;
     background: rgba(255, 255, 255, 0.75);
     border: 1px solid #e3b0b0;
     border-radius: 10px;
@@ -929,6 +994,55 @@ img {
 
 .boton-borrar-obra:hover {
     background: #ffe9e9;
+}
+
+.imagen-clickeable {
+    cursor: zoom-in;
+}
+
+/* visor de imagen grande (lightbox): oculto hasta que se hace clic en una
+   obra de la galería; "activo" lo muestra centrado sobre todo lo demás */
+.visor-imagen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: rgba(10, 6, 24, 0.9);
+    cursor: zoom-out;
+}
+
+.visor-imagen.activo {
+    display: flex;
+}
+
+.visor-imagen img {
+    max-width: 100%;
+    max-height: 100%;
+    cursor: default;
+    border: 4px solid white;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.boton-cerrar-visor {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    color: white;
+    font-size: 18px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.boton-cerrar-visor:hover {
+    background: rgba(255, 255, 255, 0.3);
 }
 
 .form-subir-obras {
@@ -971,7 +1085,7 @@ img {
 
 .marco-collage-mediano {
     width: 100%;
-    max-width: 480px;
+    max-width: 620px;
     padding: 8px;
     background: linear-gradient(to bottom,
             rgba(255, 255, 255, 0.85),
@@ -1003,7 +1117,7 @@ img {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-height: 480px;
+    max-height: 620px;
     /* mismo tope que el ancho máximo del marco del collage (.marco-collage-mediano):
        como el marco es cuadrado, así el panel no queda más alto que la obra */
     padding: 14px;
@@ -1031,7 +1145,7 @@ img {
 
 .boton-descargar-esquina {
     color: #ffffff;
-    background: linear-gradient(to bottom, #69baff, #0872ce);
+    background: var(--gradiente-rosa);
     border-color: #ffffff;
 }
 
@@ -1081,7 +1195,7 @@ img {
 }
 
 .boton-herramienta:hover {
-    background: linear-gradient(to bottom, #ffffff, #c8edff, #83cefa);
+    background: linear-gradient(to bottom, #ffffff, #ffd9f2, #ff9fe0);
 }
 
 .boton-herramienta-icono {
@@ -1090,11 +1204,11 @@ img {
 
 .boton-herramienta.activo {
     color: #ffffff;
-    background: linear-gradient(to bottom, #69baff, #0872ce);
+    background: var(--gradiente-rosa);
     border-color: #ffffff;
     box-shadow:
         inset 0 1px 3px rgba(255, 255, 255, 0.7),
-        0 2px 5px rgba(0, 60, 120, 0.25);
+        0 2px 5px rgba(196, 30, 148, 0.35);
 }
 
 /* muestra visual de cada forma de pincel, adentro del botón */
@@ -1145,9 +1259,13 @@ img {
 .lector-tamano-pincel {
     min-width: 52px;
     text-align: center;
-    color: #17558c;
+    color: #c41e94;
     font-size: 12.5px;
     font-weight: bold;
+}
+
+.panel-controles-collage input[type="range"] {
+    accent-color: var(--rosa-y2k);
 }
 
 /* etiquetas y sliders de los ajustes (densidad, borrado) */
@@ -1159,6 +1277,32 @@ img {
 
 .slider-collage {
     width: 100%;
+}
+
+/* fila "Tamaño"/"Opacidad" adentro del grupo Pincel: etiqueta chica +
+   slider que ocupa el resto del ancho */
+.fila-slider-pincel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.etiqueta-mini-pincel {
+    min-width: 50px;
+    color: #356085;
+    font-size: 11.5px;
+}
+
+.contenedor-slider-pincel {
+    flex: 1;
+    min-width: 0;
+}
+
+.texto-ayuda-mini {
+    margin: 2px 0 0;
+    color: #356085;
+    font-size: 11px;
+    line-height: 1.4;
 }
 
 .caja-indicaciones-collage {

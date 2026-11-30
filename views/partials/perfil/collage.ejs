@@ -21,6 +21,19 @@
         window.PERFIL_USERNAME = <%- JSON.stringify(nombre) %>;
     </script>
 
+    <div class="caja-indicaciones-collage">
+        <p class="titulo-grupo-herramientas">Cómo usarlo</p>
+        <ol class="lista-pasos-collage">
+            <li>Elegí qué capa vas a raspar ("Capa 1" o "Capa 2").</li>
+            <li>Elegí la forma, el tamaño y la opacidad del pincel (la ruedita del mouse sobre el collage
+                también cambia el tamaño).</li>
+            <li>Mantené apretado el mouse y arrastralo sobre el collage para raspar.</li>
+            <li>Si te confundís: "Deshacer", "Rehacer" o "Limpiar raspado".</li>
+            <li>Para probar otra composición: "Nuevo collage" o "Nueva capa 1/2/3".</li>
+            <li>Cuando te guste el resultado, el botón ⭳ de arriba descarga la imagen.</li>
+        </ol>
+    </div>
+
     <div class="cuerpo-collage-perfil">
         <div class="marco-collage-mediano">
             <div id="contenedor-collage"></div>
@@ -44,7 +57,7 @@
                 </div>
 
                 <div class="grupo-herramientas">
-                    <p class="titulo-grupo-herramientas">2. Forma del pincel</p>
+                    <p class="titulo-grupo-herramientas">2. Pincel</p>
                     <div class="fila-herramientas">
                         <button type="button" class="boton-herramienta boton-forma activo" data-grupo="forma"
                             onclick="setForma('circle', this)" title="Círculo"><span
@@ -62,17 +75,17 @@
                             onclick="setForma('star', this)" title="Estrella"><span
                                 class="muestra-forma muestra-star">★</span></button>
                     </div>
-                </div>
-
-                <div class="grupo-herramientas">
-                    <p class="titulo-grupo-herramientas">3. Tamaño del pincel</p>
-                    <div class="fila-herramientas">
-                        <button type="button" class="boton-herramienta" onclick="pincelMenos()"
-                            title="Pincel más chico">−</button>
+                    <div class="fila-slider-pincel">
+                        <span class="etiqueta-mini-pincel">Tamaño</span>
+                        <div id="controlesTamanoPincel" class="contenedor-slider-pincel"></div>
                         <span class="lector-tamano-pincel" id="lectorTamanoPincel">38 px</span>
-                        <button type="button" class="boton-herramienta" onclick="pincelMas()"
-                            title="Pincel más grande">+</button>
                     </div>
+                    <div class="fila-slider-pincel">
+                        <span class="etiqueta-mini-pincel">Opacidad</span>
+                        <div id="controlesOpacidadPincel" class="contenedor-slider-pincel"></div>
+                    </div>
+                    <p class="texto-ayuda-mini">Tip: la ruedita del mouse sobre el collage también cambia el
+                        tamaño.</p>
                 </div>
 
                 <div class="grupo-herramientas">
@@ -102,22 +115,10 @@
                 </div>
 
                 <div class="grupo-herramientas" id="controles-collage">
-                    <p class="titulo-grupo-herramientas">Ajustes</p>
+                    <p class="titulo-grupo-herramientas">Densidad</p>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="caja-indicaciones-collage">
-        <p class="titulo-grupo-herramientas">Cómo usarlo</p>
-        <ol class="lista-pasos-collage">
-            <li>Elegí qué capa vas a raspar ("Capa 1" o "Capa 2").</li>
-            <li>Elegí la forma y el tamaño del pincel.</li>
-            <li>Mantené apretado el mouse y arrastralo sobre el collage para raspar.</li>
-            <li>Si te confundís: "Deshacer", "Rehacer" o "Limpiar raspado".</li>
-            <li>Para probar otra composición: "Nuevo collage" o "Nueva capa 1/2/3".</li>
-            <li>Cuando te guste el resultado, "Descargar imagen".</li>
-        </ol>
     </div>
 
     <script src="/p5/p5.min.js"></script>
